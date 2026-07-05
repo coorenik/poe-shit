@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baza Wiedzy PoE</title>
+    <style>
+        /* Główne ustawienia wyglądu (minimalistyczny, ciemny motyw) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Kontener trzymający wszystko w ryzach */
+        .container {
+            width: 100%;
+            max-width: 800px; /* Maksymalna szerokość rubryk na pełnym ekranie */
+        }
+
+        h1 {
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Styl samej rubryki (pudełka) */
+        details {
+            background-color: #1e1e1e;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Styl nagłówka, w który się klika */
+        summary {
+            padding: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            background-color: #252525;
+            color: #ffffff;
+            cursor: pointer;
+            list-style: none; /* Usuwa domyślną strzałkę */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        /* Usuwanie domyślnej strzałki w Safari/Chrome */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Własny plusik z prawej strony */
+        summary::after {
+            content: '+';
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        /* Zmiana plusa na minus, gdy rubryka jest otwarta */
+        details[open] summary::after {
+            content: '-';
+        }
+
+        /* Podświetlenie otwartej rubryki */
+        details[open] summary {
+            background-color: #333;
+            border-bottom: 1px solid #444;
+        }
+
+        /* Wnętrze rozwiniętej rubryki */
+        .content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .step-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .step-list li {
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background-color: #4a4a4a;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-right: 10px;
+            color: #fff;
+        }
+
+        a {
+            color: #64b5f6;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Baza Wiedzy</h1>
+
+    <!-- Sekcja 1: Crafting -->
+    <details>
+        <summary>Crafting: Rękawice pod Svalinn</summary>
+        <div class="content">
+            <p><strong>Szacowany koszt:</strong> ~15-20 Divines</p>
+            <ol class="step-list">
+                <li>Kup bazę z odpowiednim fracture.</li>
+                <li>Używaj <em>Deafening Essence</em> aż trafisz pożądany T1 suffix.</li>
+                <li>Zablokuj suffixy (Suffixes Cannot Be Changed) z poziomu benchu.</li>
+                <li>Użyj Veiled Orb i zablokuj niechciany mod.</li>
+                <li>Odsłoń u Jun odpowiednią statystykę i dokończ prefiksy u rzemieślnika.</li>
+            </ol>
+        </div>
+    </details>
+
+    <!-- Sekcja 2: Starter Build -->
+    <details>
+        <summary>Starter: Shock Nova Hierophant</summary>
+        <div class="content">
+            <p><span class="tag">Liga Mirage (3.28)</span> <span class="tag">Szybki Clear</span></p>
+            <p>Zdecydowanie lepsza alternatywa dla klasycznej Ice Novy w obecnej mecie. Gigantyczny zasięg i doskonała przeżywalność.</p>
+            <ul>
+                <li><strong>Link do Path of Building:</strong> <a href="#" target="_blank">pobb.in/przykladowy-link</a></li>
+                <li><strong>Priorytety na start:</strong> Życie, Odporności (Capped 75%), Cast Speed.</li>
+                <li><strong>Ważne mechaniki:</strong> Dbaj o odpowiedni mana regen na wczesnych etapach mapowania.</li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- Sekcja 3: Atlas -->
+    <details>
+        <summary>Atlas Tree: Expedition + Harvest</summary>
+        <div class="content">
+            <p>Stabilny zarobek bez konieczności inwestowania w potężny sprzęt na start.</p>
+            <p><strong>Kluczowe nody do wzięcia:</strong></p>
+            <ol class="step-list">
+                <li>Bountiful Traps (zwiększona szansa na Expedition).</li>
+                <li>Call of the Grove (częstszy Harvest).</li>
+                <li>Wszystkie nody zwiększające "Pack Size".</li>
+            </ol>
+        </div>
+    </details>
+
+</div>
+
+</body>
+</html>
