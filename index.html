@@ -3,106 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baza Wiedzy PoE</title>
+    <title>PoE Baza - Mirage</title>
     <style>
-        /* Główne ustawienia wyglądu (minimalistyczny, ciemny motyw) */
+        /* Nowoczesny, "surowy" motyw pasujący do gier/narzędzi dev */
+        :root {
+            --bg-main: #0a0a0f;
+            --bg-card: #15151e;
+            --bg-card-hover: #1c1c28;
+            --accent: #d4af37; /* Złoty akcent PoE */
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #27273a;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Płynne przewijanie do kategorii */
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Górna nawigacja przyklejona do ekranu */
+        nav {
+            background-color: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 20px;
         }
 
-        /* Kontener trzymający wszystko w ryzach */
-        .container {
-            width: 100%;
-            max-width: 800px; /* Maksymalna szerokość rubryk na pełnym ekranie */
-        }
-
-        h1 {
-            text-align: center;
-            color: #f0f0f0;
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
-
-        /* Styl samej rubryki (pudełka) */
-        details {
-            background-color: #1e1e1e;
-            margin-bottom: 15px;
-            border: 1px solid #333;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        /* Styl nagłówka, w który się klika */
-        summary {
-            padding: 20px;
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
             font-size: 1.1em;
-            font-weight: bold;
-            background-color: #252525;
-            color: #ffffff;
+            letter-spacing: 0.5px;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Stylowanie sekcji kategorii */
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px; /* Zostawia miejsce na nawigację po kliknięciu w link */
+        }
+
+        section h2 {
+            color: var(--accent);
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Ulepszone rozwijane rubryki */
+        details {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+
+        details:hover {
+            border-color: #3f3f5a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        summary {
+            padding: 18px 20px;
+            font-size: 1.15em;
+            font-weight: 600;
             cursor: pointer;
-            list-style: none; /* Usuwa domyślną strzałkę */
+            list-style: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background-color 0.2s;
+            background-color: transparent;
         }
 
-        /* Usuwanie domyślnej strzałki w Safari/Chrome */
-        summary::-webkit-details-marker {
-            display: none;
-        }
+        summary::-webkit-details-marker { display: none; }
 
-        /* Własny plusik z prawej strony */
+        /* Wskaźnik rozwinięcia (chevron) */
         summary::after {
-            content: '+';
-            font-size: 1.5em;
-            line-height: 1;
+            content: '▼';
+            font-size: 0.8em;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
         }
 
-        /* Zmiana plusa na minus, gdy rubryka jest otwarta */
         details[open] summary::after {
-            content: '-';
+            transform: rotate(180deg);
+            color: var(--accent);
         }
 
-        /* Podświetlenie otwartej rubryki */
+        details[open] {
+            border-color: var(--accent);
+        }
+
         details[open] summary {
-            background-color: #333;
-            border-bottom: 1px solid #444;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-card-hover);
         }
 
-        /* Wnętrze rozwiniętej rubryki */
+        /* Zawartość wewnątrz */
         .content {
             padding: 20px;
-            line-height: 1.6;
+            background-color: var(--bg-card);
+            border-radius: 0 0 6px 6px;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #27273a;
+            color: #a78bfa;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
         }
 
         .step-list {
             margin: 0;
             padding-left: 20px;
+            color: #cbd5e1;
         }
 
         .step-list li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        .tag {
-            background-color: #4a4a4a;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.85em;
-            margin-right: 10px;
-            color: #fff;
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
         }
 
         a {
-            color: #64b5f6;
+            color: #38bdf8;
             text-decoration: none;
         }
         
@@ -113,51 +180,75 @@
 </head>
 <body>
 
+<!-- Nawigacja -->
+<nav>
+    <a href="#startery">Startery</a>
+    <a href="#crafting">Crafting</a>
+    <a href="#atlasy">Atlas Tree</a>
+</nav>
+
 <div class="container">
-    <h1>Baza Wiedzy</h1>
 
-    <!-- Sekcja 1: Crafting -->
-    <details>
-        <summary>Crafting: Rękawice pod Svalinn</summary>
-        <div class="content">
-            <p><strong>Szacowany koszt:</strong> ~15-20 Divines</p>
-            <ol class="step-list">
-                <li>Kup bazę z odpowiednim fracture.</li>
-                <li>Używaj <em>Deafening Essence</em> aż trafisz pożądany T1 suffix.</li>
-                <li>Zablokuj suffixy (Suffixes Cannot Be Changed) z poziomu benchu.</li>
-                <li>Użyj Veiled Orb i zablokuj niechciany mod.</li>
-                <li>Odsłoń u Jun odpowiednią statystykę i dokończ prefiksy u rzemieślnika.</li>
-            </ol>
-        </div>
-    </details>
+    <!-- KATEGORIA: STARTERY -->
+    <section id="startery">
+        <h2>Startery</h2>
+        
+        <details>
+            <summary>Shock Nova Hierophant</summary>
+            <div class="content">
+                <div class="tag-container">
+                    <span class="tag">Liga Mirage (3.28)</span>
+                    <span class="tag">Szybki Clear</span>
+                </div>
+                <p>Zdecydowanie lepsza alternatywa dla klasycznej Ice Novy. Gigantyczny zasięg i doskonała przeżywalność w obecnej lidze.</p>
+                <ul class="step-list">
+                    <li><strong>Path of Building:</strong> <a href="#" target="_blank">pobb.in/twoj-link</a></li>
+                    <li><strong>Priorytety:</strong> Życie, Odporności (Capped 75%), Cast Speed.</li>
+                    <li><strong>Ważne:</strong> Dbaj o odpowiedni mana regen na wczesnych etapach mapowania.</li>
+                </ul>
+            </div>
+        </details>
+    </section>
 
-    <!-- Sekcja 2: Starter Build -->
-    <details>
-        <summary>Starter: Shock Nova Hierophant</summary>
-        <div class="content">
-            <p><span class="tag">Liga Mirage (3.28)</span> <span class="tag">Szybki Clear</span></p>
-            <p>Zdecydowanie lepsza alternatywa dla klasycznej Ice Novy w obecnej mecie. Gigantyczny zasięg i doskonała przeżywalność.</p>
-            <ul>
-                <li><strong>Link do Path of Building:</strong> <a href="#" target="_blank">pobb.in/przykladowy-link</a></li>
-                <li><strong>Priorytety na start:</strong> Życie, Odporności (Capped 75%), Cast Speed.</li>
-                <li><strong>Ważne mechaniki:</strong> Dbaj o odpowiedni mana regen na wczesnych etapach mapowania.</li>
-            </ul>
-        </div>
-    </details>
+    <!-- KATEGORIA: CRAFTING -->
+    <section id="crafting">
+        <h2>Crafting</h2>
+        
+        <details>
+            <summary>Rękawice pod Svalinn</summary>
+            <div class="content">
+                <p><strong>Szacowany koszt:</strong> <span class="highlight">~15-20 Divines</span></p>
+                <ol class="step-list">
+                    <li>Kup bazę z odpowiednim fracture.</li>
+                    <li>Używaj <em>Deafening Essence</em> aż trafisz pożądany T1 suffix.</li>
+                    <li>Zablokuj suffixy (Suffixes Cannot Be Changed).</li>
+                    <li>W tej fazie high-endowego craftingu użyj <strong>Orb of Unravelling</strong>, aby uzyskać odpowiednią manipulację modyfikatorami.</li>
+                    <li>Użyj Veiled Orb i zablokuj niechciany mod.</li>
+                    <li>Odsłoń u Jun odpowiednią statystykę i dokończ prefiksy z ławki rzemieślniczej.</li>
+                </ol>
+            </div>
+        </details>
+    </section>
 
-    <!-- Sekcja 3: Atlas -->
-    <details>
-        <summary>Atlas Tree: Expedition + Harvest</summary>
-        <div class="content">
-            <p>Stabilny zarobek bez konieczności inwestowania w potężny sprzęt na start.</p>
-            <p><strong>Kluczowe nody do wzięcia:</strong></p>
-            <ol class="step-list">
-                <li>Bountiful Traps (zwiększona szansa na Expedition).</li>
-                <li>Call of the Grove (częstszy Harvest).</li>
-                <li>Wszystkie nody zwiększające "Pack Size".</li>
-            </ol>
-        </div>
-    </details>
+    <!-- KATEGORIA: ATLAS TREE -->
+    <section id="atlasy">
+        <h2>Atlas Tree</h2>
+        
+        <details>
+            <summary>Expedition + Harvest</summary>
+            <div class="content">
+                <div class="tag-container">
+                    <span class="tag">Early Currency</span>
+                </div>
+                <p>Stabilny zarobek bez konieczności inwestowania w potężny sprzęt na start.</p>
+                <ol class="step-list">
+                    <li>Bountiful Traps (zwiększona szansa na Expedition).</li>
+                    <li>Call of the Grove (częstszy Harvest).</li>
+                    <li>Wszystkie nody zwiększające "Pack Size".</li>
+                </ol>
+            </div>
+        </details>
+    </section>
 
 </div>
 
